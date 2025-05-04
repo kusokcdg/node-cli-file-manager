@@ -6,8 +6,11 @@ import { showCurrentPath } from './utils.js';
 import { rl } from './interface.js';
 import list from './commands/directory/list.js';
 import changeDirectory from './commands/navigation/change-work-dir.js';
+import read from './commands/files/read.js';
+import create from './commands/directory/create.js';
+import add from './commands/files/add.js';
 
-const entryPoint = os.homedir();
+const entryPoint = 'D:\\Study'//os.homedir();
 let currentPath = entryPoint;
 
 const main = async () => {
@@ -25,6 +28,15 @@ const main = async () => {
                 break;
             case 'ls':
                 await list(currentPath);
+                break;
+            case command.startsWith('cat ') && command:
+                await read(path.join(currentPath, command.slice(4).trim()));
+                break;
+            case command.startsWith('mkdir ') && command:
+                await create(currentPath, command.slice(6).trim());
+                break;
+            case command.startsWith('add ') && command:
+                await add(currentPath, command.slice(4).trim());
                 break;
             case '.exit':
                 let getUsername, finishSuccessProgram;
