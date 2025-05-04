@@ -1,7 +1,7 @@
 {
   "name": "node-file-manager",
   "version": "1.0.0",
-  "description": "This repository is the part of nodejs-assignments https://github.com/AlreadyBored/nodejs-assignments",
+  "description": "This repository is implemented of nodejs-assignment https://github.com/AlreadyBored/nodejs-assignments/blob/main/assignments/file-manager/assignment.md",
   "engines": {
     "node": ">=22.14.0"
   },
