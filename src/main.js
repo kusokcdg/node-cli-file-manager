@@ -13,6 +13,9 @@ import wrapRename from './commands/files/rename.js';
 import wrapCopy from './commands/files/copy.js';
 import wrapMove from './commands/files/move.js';
 import del from './commands/files/delete.js';
+import calculateHash from './commands/hash/calcHash.js';
+import wrapCompress from './commands/zip/compress.js';
+import wrapDecompress from './commands/zip/decompress.js';
 
 
 const entryPoint = 'D:\\Study'//os.homedir();
@@ -54,6 +57,15 @@ const main = async () => {
                 break;
             case command.startsWith('rm ') && command:
                 await del(currentPath, command.slice(3).trim());
+                break;
+            case command.startsWith('hash ') && command:
+                await calculateHash(currentPath, command.slice(5).trim());
+                break;
+            case command.startsWith('compress ') && command:
+                await wrapCompress(currentPath, command.slice(9).trim());
+                break;
+            case command.startsWith('decompress ') && command:
+                await wrapDecompress(currentPath, command.slice(11).trim());
                 break;
             case '.exit':
                 let getUsername, finishSuccessProgram;
