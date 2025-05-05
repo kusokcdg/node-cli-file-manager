@@ -1,5 +1,6 @@
 import { argv } from 'node:process';
 import path from 'node:path';
+import { homedir } from 'node:os';
 
 import './env.js';
 import { showCurrentPath } from './utils.js';
@@ -16,9 +17,10 @@ import del from './commands/files/delete.js';
 import calculateHash from './commands/hash/calcHash.js';
 import wrapCompress from './commands/zip/compress.js';
 import wrapDecompress from './commands/zip/decompress.js';
+import { osArch, osCpus, osEOL, oshomeDir, osUserName } from './commands/os/utils.js';
 
 
-const entryPoint = 'D:\\Study'//os.homedir();
+const entryPoint = homedir();
 let currentPath = entryPoint;
 
 const main = async () => {
@@ -57,6 +59,21 @@ const main = async () => {
                 break;
             case command.startsWith('rm ') && command:
                 await del(currentPath, command.slice(3).trim());
+                break;
+            case 'os --EOL':
+                osEOL();
+                break;
+            case 'os --cpus':
+                osCpus();
+                break;
+            case 'os --homedir':
+                oshomeDir();
+                break;
+            case 'os --username':
+                osUserName();
+                break;
+            case 'os --architecture':
+                osArch();
                 break;
             case command.startsWith('hash ') && command:
                 await calculateHash(currentPath, command.slice(5).trim());
