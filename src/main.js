@@ -9,6 +9,11 @@ import changeDirectory from './commands/navigation/change-work-dir.js';
 import read from './commands/files/read.js';
 import create from './commands/directory/create.js';
 import add from './commands/files/add.js';
+import wrapRename from './commands/files/rename.js';
+import wrapCopy from './commands/files/copy.js';
+import wrapMove from './commands/files/move.js';
+import del from './commands/files/delete.js';
+
 
 const entryPoint = 'D:\\Study'//os.homedir();
 let currentPath = entryPoint;
@@ -37,6 +42,18 @@ const main = async () => {
                 break;
             case command.startsWith('add ') && command:
                 await add(currentPath, command.slice(4).trim());
+                break;
+            case command.startsWith('rn ') && command:
+                await wrapRename(currentPath, command.slice(3).trim());
+                break;
+            case command.startsWith('cp ') && command:
+                await wrapCopy(currentPath, command.slice(3).trim());
+                break;
+            case command.startsWith('mv ') && command:
+                await wrapMove(currentPath, command.slice(3).trim());
+                break;
+            case command.startsWith('rm ') && command:
+                await del(currentPath, command.slice(3).trim());
                 break;
             case '.exit':
                 let getUsername, finishSuccessProgram;
